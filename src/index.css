@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 20% 96%;
+    --foreground: 240 10% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 12%;
+
+    /* TaskManager Brand Purple */
+    --primary: 252 82% 57%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 250 70% 45%;
+    --primary-light: 252 82% 68%;
+
+    --secondary: 230 20% 94%;
+    --secondary-foreground: 240 10% 25%;
+
+    --muted: 230 15% 92%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 252 82% 57%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 15% 88%;
+    --input: 230 15% 88%;
+    --ring: 252 82% 57%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 244 72% 52%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 244 72% 52%;
+    --sidebar-accent: 244 60% 62%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 244 60% 45%;
+    --sidebar-ring: 252 82% 75%;
+    --sidebar-muted: 244 50% 42%;
+    --sidebar-width: 240px;
+
+    /* Status Colors */
+    --status-todo: 220 9% 46%;
+    --status-inprogress: 252 82% 57%;
+    --status-review: 38 92% 50%;
+    --status-completed: 158 64% 40%;
+    --status-blocked: 0 84% 60%;
+    --status-done: 158 64% 40%;
+
+    /* Priority Colors */
+    --priority-high: 0 84% 60%;
+    --priority-medium: 38 92% 50%;
+    --priority-low: 158 64% 40%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(252, 82%, 57%), hsl(244, 72%, 45%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(244, 72%, 52%), hsl(248, 70%, 40%));
+    --gradient-hero: linear-gradient(135deg, hsl(230, 30%, 94%), hsl(252, 50%, 95%));
+
+    /* Shadows */
+    --shadow-card: 0 2px 12px hsl(240 10% 12% / 0.08);
+    --shadow-card-hover: 0 8px 24px hsl(252 82% 57% / 0.15);
+    --shadow-sidebar: 4px 0 20px hsl(244 72% 30% / 0.2);
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 210 40% 98%;
+    --card: 240 10% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 240 10% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 252 82% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 240 10% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 252 82% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 252 82% 65%;
+    --sidebar-background: 244 72% 35%;
+    --sidebar-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+@layer utilities {
+  .sidebar-gradient {
+    background: var(--gradient-sidebar);
+  }
+
+  .primary-gradient {
+    background: var(--gradient-primary);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover-shadow {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .sidebar-shadow {
+    box-shadow: var(--shadow-sidebar);
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 2px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Kanban column scroll */
+  .kanban-scroll {
+    overflow-y: auto;
+    max-height: calc(100vh - 220px);
+  }
+
+  .kanban-scroll::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .kanban-scroll::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 2px;
+  }
+
+  /* Waveform animation */
+  @keyframes wave-pulse {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.6; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  .wave-bar {
+    animation: wave-pulse 1.2s ease-in-out infinite;
+  }
+
+  .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+  .wave-bar:nth-child(6) { animation-delay: 0.5s; }
+  .wave-bar:nth-child(7) { animation-delay: 0.6s; }
+  .wave-bar:nth-child(8) { animation-delay: 0.5s; }
+  .wave-bar:nth-child(9) { animation-delay: 0.4s; }
+  .wave-bar:nth-child(10) { animation-delay: 0.3s; }
+}
